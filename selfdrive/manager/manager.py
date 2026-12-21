@@ -291,7 +291,12 @@ def main() -> None:
   params = Params()
   if params.get_bool("DoUninstall"):
     cloudlog.warning("uninstalling")
-    HARDWARE.uninstall()
+    if os.path.isdir("/data/data/com.termux/files"):
+      # NEOS on the OnePlus 3T: its recovery does not wipe when asked, the phone came back as it was
+      from openpilot.selfdrive.dragonpilot.dp_updater import reinstall
+      reinstall(HARDWARE.reboot)
+    else:
+      HARDWARE.uninstall()
   elif params.get_bool("DoReboot"):
     cloudlog.warning("reboot")
     HARDWARE.reboot()

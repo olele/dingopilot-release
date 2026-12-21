@@ -91,6 +91,7 @@ procs = [
 
   # mapd
   PythonProcess("mapd", "selfdrive.mapd.mapd"),
+  PythonProcess("dp_updater", "selfdrive.dragonpilot.dp_updater", onroad=True, offroad=True),  # updates from the network, in P only
   PythonProcess("mapdl", "selfdrive.mapd.map_download", onroad=True, offroad=True),  # road map download, in P only
   # gpxd
   # PythonProcess("gpxd", "selfdrive.dragonpilot.gpxd"),

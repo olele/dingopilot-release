@@ -99,6 +99,9 @@ private:
   ButtonControl *installBtn;
   ButtonControl *downloadBtn;
   ButtonControl *targetBranchBtn;
+  // dingopilot's own: updates from the release repository (selfdrive/dragonpilot/dp_updater.py) and installing again
+  ButtonControl *dpUpdateBtn = nullptr;
+  void dpRefresh();
 
   Params params;
   ParamWatcher *fs_watch;
